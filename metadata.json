@@ -1,0 +1,8 @@
+{
+  "name": "ZebraPOS — Punto de Venta TC22 y PC",
+  "description": "Punto de venta local y remoto con sincronización en tiempo real por WebSockets entre terminal Zebra TC22 (escáner láser DataWedge) y PC con roles Admin/Cajero e impresión térmica de tickets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

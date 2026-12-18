@@ -1,0 +1,84 @@
+name: Compilar Instaladores (.EXE Windows y .APK Zebra TC22)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows-exe:
+    name: Compilar Windows PC (.exe)
+    runs-on: windows-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar dependencias y Electron
+        run: |
+          npm install
+          npm install -D electron electron-builder
+
+      - name: Compilar frontend y servidor embebido
+        run: |
+          npm run build
+          npm run build:server
+
+      - name: Generar instalador y portable .EXE
+        run: npx electron-builder --win --publish never
+
+      - name: Subir instaladores .EXE descargables
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZebraPOS-Sempire-Windows-EXE
+          path: |
+            release/*.exe
+          if-no-files-found: error
+
+  build-android-apk:
+    name: Compilar Zebra TC22 (.apk)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Configurar Java 21 para Android Gradle
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Instalar dependencias y Capacitor Android
+        run: |
+          npm install
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+
+      - name: Compilar aplicación web
+        run: npm run build
+
+      - name: Generar proyecto Android y compilar APK
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../ZebraPOS-TC22.apk
+
+      - name: Subir archivo .APK descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZebraPOS-TC22-Android-APK
+          path: ZebraPOS-TC22.apk
+          if-no-files-found: error

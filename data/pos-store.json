@@ -1,0 +1,49 @@
+{
+  "users": [
+    {
+      "id": "usr_admin",
+      "name": "Administrador",
+      "role": "admin",
+      "pin": "1234",
+      "active": true,
+      "createdAt": "2026-12-18T06:31:07.753Z"
+    },
+    {
+      "id": "usr_cajero_1",
+      "name": "Cajero 1",
+      "role": "cajero",
+      "pin": "0000",
+      "active": true,
+      "createdAt": "2026-12-18T06:31:07.753Z"
+    }
+  ],
+  "products": [],
+  "sales": [],
+  "layaways": [],
+  "repairs": [],
+  "printers": [
+    {
+      "id": "prt_pc_default",
+      "name": "Impresora Térmica Caja PC",
+      "connectionType": "system_driver",
+      "paperWidth": "80mm",
+      "autoPrintRemote": true,
+      "autoCut": true,
+      "openDrawer": false,
+      "terminalCode": "PC-01",
+      "storeHeader": "Sempire Ecatepec",
+      "storeSubheader": "Artículos de temporada · Ecatepec, Edo. de México",
+      "footerMessage": "¡Gracias por su compra! Conserve su ticket.",
+      "isDefault": true,
+      "updatedAt": "2026-12-18T06:31:07.753Z"
+    }
+  ],
+  "printJobs": [],
+  "remoteScans": [],
+  "storeConfig": {
+    "storeName": "Sempire Ecatepec",
+    "storeAddress": "Artículos de temporada · Ecatepec, Edo. de México",
+    "storePhone": "",
+    "ticketFooter": "¡Gracias por su compra! Conserve su ticket."
+  }
+}
