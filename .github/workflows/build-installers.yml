@@ -9,6 +9,8 @@ jobs:
   build-windows-exe:
     name: Compilar Windows PC (.exe)
     runs-on: windows-latest
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: false
     steps:
       - name: Descargar código
         uses: actions/checkout@v4
@@ -20,8 +22,8 @@ jobs:
 
       - name: Instalar dependencias y Electron
         run: |
-          npm install
-          npm install -D electron electron-builder
+          npm install --legacy-peer-deps
+          npm install -D electron electron-builder --legacy-peer-deps
 
       - name: Compilar frontend y servidor embebido
         run: |
@@ -59,21 +61,23 @@ jobs:
 
       - name: Instalar dependencias y Capacitor Android
         run: |
-          npm install
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install --legacy-peer-deps
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 --legacy-peer-deps
 
       - name: Compilar aplicación web
         run: npm run build
 
       - name: Generar proyecto Android y compilar APK
         run: |
-          if [ ! -d "android" ]; then
-            npx cap add android
+          if [ -d "$ANDROID_HOME/cmdline-tools/latest/bin" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
           fi
+          rm -rf android
+          npx cap add android
           npx cap sync android
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk ../ZebraPOS-TC22.apk
 
       - name: Subir archivo .APK descargable

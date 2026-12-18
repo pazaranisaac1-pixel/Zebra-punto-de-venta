@@ -1,5 +1,7 @@
 {
   "name": "zebrapos-sempire",
+  "description": "Punto de Venta Sempire Ecatepec y Sempire Technology",
+  "author": "Sempire Ecatepec",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -17,6 +19,7 @@
   "build": {
     "appId": "com.sempire.zebrapos.pc",
     "productName": "ZebraPOS Sempire",
+    "npmRebuild": false,
     "directories": {
       "output": "release"
     },
@@ -24,13 +27,15 @@
       "dist/**/*",
       "dist-server/**/*",
       "electron/**/*",
-      "package.json"
+      "package.json",
+      "!node_modules/**/*"
     ],
     "win": {
       "target": [
         "nsis",
         "portable"
-      ]
+      ],
+      "signAndEditExecutable": false
     },
     "nsis": {
       "oneClick": false,
